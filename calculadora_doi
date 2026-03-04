@@ -1,0 +1,45 @@
+def calcular_doi():
+    print("=== CÁLCULO DE DOI ===\n")
+
+    valor_imovel = float(input("Valor total do imóvel (R$): "))
+    quantidade = int(input("Quantos proprietários irão transmitir? "))
+
+    transmitentes = []
+    total_transmitido = 0
+
+    for i in range(quantidade):
+        print(f"\n--- Transmitente {i+1} ---")
+        nome = input("Nome: ")
+        percentual_posse = float(input("Percentual que possui no imóvel (%): "))
+        percentual_vendido = float(input("Percentual da parte que está transmitindo (%): "))
+
+        # cálculo da fração real transmitida do imóvel
+        fracao_real = (percentual_posse / 100) * (percentual_vendido / 100)
+
+        valor_transmitido = valor_imovel * fracao_real
+
+        transmitentes.append({
+            "nome": nome,
+            "valor": valor_transmitido
+        })
+
+        total_transmitido += valor_transmitido
+
+    print("\n=== RESULTADO DA DOI ===")
+    print(f"Valor total transmitido na operação: R$ {total_transmitido:,.2f}\n")
+
+    print("Distribuição percentual da DOI (deve fechar 100%):")
+    soma_percentual_doi = 0
+
+    for t in transmitentes:
+        percentual_doi = (t["valor"] / total_transmitido) * 100
+        soma_percentual_doi += percentual_doi
+
+        print(f"{t['nome']}:")
+        print(f"  Valor transmitido: R$ {t['valor']:,.2f}")
+        print(f"  Percentual na DOI: {percentual_doi:.2f}%\n")
+
+    print(f"Total percentual da DOI: {soma_percentual_doi:.2f}%")
+    print("✔️ A DOI deve fechar em 100%.")
+
+calcular_doi()
